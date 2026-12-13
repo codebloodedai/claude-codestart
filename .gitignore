@@ -1,0 +1,46 @@
+# claude-codestart — .gitignore
+#
+# CRITICAL: this repo ships the TOOL, not anyone's personal data.
+# Every entry below exists because at some point someone committed something
+# they shouldn't have. Do not remove these without thinking carefully.
+
+# Generated artifacts — never commit
+PULSE.md
+*.pulse.md
+pulse-rebuild.log
+
+# Personal data directories — never commit
+data/
+journal/
+.claude-codestart/
+state/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.json
+
+# Local working files
+*.local.sh
+*.local.json
+*.local.md
+
+# OS/editor noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Build/test output
+node_modules/
+dist/
+build/
+coverage/
+.pytest_cache/
+__pycache__/
+*.pyc

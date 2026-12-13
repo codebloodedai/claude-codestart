@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    uses: codebloodedai/.github/.github/workflows/reusable-lint.yml@main
+    with:
+      shell: true
+      markdown: true
+
+  test:
+    uses: codebloodedai/.github/.github/workflows/reusable-test.yml@main
+    with:
+      language: shell
+
+  powershell:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        shell: [powershell, pwsh]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build a pulse from the starter example
+        shell: pwsh
+        env:
+          PS_EXE: ${{ matrix.shell }}
+        run: |
+          $home_ = Join-Path $env:RUNNER_TEMP 'codestart'
+          New-Item -ItemType Directory -Force $home_ | Out-Null
+          Copy-Item examples/starter/identity.md, examples/starter/focus.md $home_
+          "CODESTART_REPOS=$($PWD.Path);C:\does-not-exist" | Set-Content (Join-Path $home_ 'config.env')
+          $env:CODESTART_HOME = $home_
+          $out = & $env:PS_EXE -NoProfile -ExecutionPolicy Bypass -File scripts/build-pulse.ps1 -Print | Out-String
+          $out
+          if ($LASTEXITCODE -ne 0) { throw "exit $LASTEXITCODE" }
+          foreach ($want in '# Pulse:', '## Who I am', '## Current focus', '**claude-codestart**', 'not a git repo') {
+            if (-not $out.Contains($want)) { throw "missing: $want" }
+          }

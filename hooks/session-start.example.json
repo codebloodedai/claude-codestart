@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude-codestart/build-pulse.sh\" --print",
+            "timeout": 30,
+            "statusMessage": "Loading pulse..."
+          }
+        ]
+      }
+    ]
+  }
+}

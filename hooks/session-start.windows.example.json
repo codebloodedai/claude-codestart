@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:/Users/YOUR-USERNAME/.claude-codestart/build-pulse.ps1\" -Print",
+            "timeout": 30,
+            "statusMessage": "Loading pulse..."
+          }
+        ]
+      }
+    ]
+  }
+}
